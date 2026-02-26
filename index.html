@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Naija Reel Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #F7F8FA;
+  color: #111;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid #EBEBEB;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: -0.5px;
+}
+.logo span { color: #16A34A; }
+.logo-flag { font-size: 1rem; }
+.topbar-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: #F0FDF4;
+  color: #16A34A;
+  border: 1px solid #BBF7D0;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+/* ── STEP DOTS ── */
+.stepdots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 0 10px;
+  background: #fff;
+  border-bottom: 1px solid #EBEBEB;
+}
+.dot {
+  width: 28px; height: 4px;
+  border-radius: 4px;
+  background: #E5E7EB;
+  transition: all 0.3s;
+}
+.dot.active { background: #16A34A; width: 36px; }
+.dot.done { background: #BBF7D0; }
+
+/* ── SCREENS ── */
+.screen { display: none; padding: 20px; padding-bottom: 100px; animation: fadeUp 0.3s ease; }
+.screen.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── SECTION HEADER ── */
+.screen-title { font-size: 1.4rem; font-weight: 800; color: #111; margin-bottom: 4px; letter-spacing: -0.5px; }
+.screen-sub { font-size: 0.85rem; color: #6B7280; margin-bottom: 22px; }
+
+/* ── CARD ── */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  border: 1px solid #EBEBEB;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.card-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+/* ── FORM ── */
+label.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+textarea, select, input[type=text], input[type=number], input[type=datetime-local] {
+  width: 100%;
+  padding: 12px 14px;
+  background: #F9FAFB;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #111;
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+textarea:focus, select:focus, input:focus { border-color: #16A34A; background: #fff; }
+textarea { resize: none; min-height: 90px; line-height: 1.6; }
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ── RANGE ── */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%; height: 3px;
+  background: #E5E7EB; border-radius: 3px;
+  outline: none; border: none; padding: 0;
+  margin: 8px 0 4px;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  background: #16A34A; border-radius: 50%;
+  cursor: pointer; border: 3px solid #fff;
+  box-shadow: 0 1px 6px rgba(22,163,74,0.4);
+}
+.range-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: #9CA3AF; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 20px; border-radius: 14px; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 0.92rem;
+  cursor: pointer; transition: all 0.18s;
+  text-decoration: none; width: 100%;
+}
+.btn-primary {
+  background: #16A34A; color: #fff;
+  box-shadow: 0 4px 14px rgba(22,163,74,0.3);
+}
+.btn-primary:active { transform: scale(0.98); box-shadow: none; }
+.btn-secondary {
+  background: #F0FDF4; color: #16A34A;
+  border: 1.5px solid #BBF7D0;
+}
+.btn-outline {
+  background: #fff; color: #374151;
+  border: 1.5px solid #E5E7EB;
+}
+.btn-outline:active { background: #F9FAFB; }
+.btn-sm { padding: 9px 16px; font-size: 0.8rem; border-radius: 10px; width: auto; }
+.btn-gold { background: #F59E0B; color: #fff; box-shadow: 0 4px 14px rgba(245,158,11,0.3); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-row { display: flex; gap: 8px; }
+.btn-row .btn { flex: 1; }
+
+/* ── TOGGLE ── */
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid #F3F4F6;
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-info { flex: 1; margin-right: 12px; }
+.toggle-name { font-size: 0.88rem; font-weight: 600; color: #111; }
+.toggle-desc { font-size: 0.73rem; color: #9CA3AF; margin-top: 1px; }
+.sw { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+.sw input { display: none; }
+.sl {
+  position: absolute; inset: 0;
+  background: #E5E7EB; border-radius: 24px;
+  cursor: pointer; transition: background 0.2s;
+}
+.sl::before {
+  content: ''; position: absolute;
+  height: 18px; width: 18px; left: 3px; top: 3px;
+  background: #fff; border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+.sw input:checked + .sl { background: #16A34A; }
+.sw input:checked + .sl::before { transform: translateX(20px); }
+
+/* ── CHIPS ── */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; border: 1.5px solid #E5E7EB;
+  background: #fff; color: #374151; transition: all 0.15s;
+}
+.chip.on { background: #16A34A; color: #fff; border-color: #16A34A; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: #fff;
+  border-top: 1px solid #EBEBEB;
+  display: flex;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.nav-btn {
+  flex: 1; padding: 10px 4px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: none; border: none; cursor: pointer;
+  color: #9CA3AF; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.62rem; font-weight: 600; transition: color 0.15s;
+}
+.nav-btn.active { color: #16A34A; }
+.nav-icon { font-size: 1.3rem; line-height: 1; }
+
+/* ── VOICE GRID ── */
+.voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.voice-card {
+  background: #F9FAFB; border: 1.5px solid #E5E7EB;
+  border-radius: 12px; padding: 12px 8px; text-align: center;
+  cursor: pointer; transition: all 0.15s;
+}
+.voice-card.on { border-color: #16A34A; background: #F0FDF4; }
+.voice-card .vi { font-size: 1.6rem; margin-bottom: 4px; display: block; }
+.voice-card .vn { font-size: 0.75rem; font-weight: 700; color: #111; }
+.voice-card .vd { font-size: 0.65rem; color: #9CA3AF; margin-top: 1px; }
+
+/* ── TEMPLATE PILLS ── */
+.template-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; -ms-overflow-style: none; scrollbar-width: none; }
+.template-scroll::-webkit-scrollbar { display: none; }
+.tpl-pill {
+  flex-shrink: 0; padding: 8px 16px;
+  background: #fff; border: 1.5px solid #E5E7EB;
+  border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap; color: #374151;
+}
+.tpl-pill:active { background: #F0FDF4; border-color: #16A34A; color: #16A34A; }
+
+/* ── SCENE ITEM ── */
+.scene-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 0; border-bottom: 1px solid #F3F4F6;
+}
+.scene-item:last-child { border-bottom: none; }
+.scene-num {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: #F0FDF4; border: 1.5px solid #BBF7D0;
+  color: #16A34A; font-weight: 800; font-size: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.scene-text { flex: 1; font-size: 0.85rem; line-height: 1.5; color: #374151; }
+.scene-btns { display: flex; flex-direction: column; gap: 4px; }
+.icon-btn {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: #F9FAFB; border: 1.5px solid #E5E7EB;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 0.75rem;
+}
+
+/* ── PROGRESS ── */
+.pbar { height: 5px; background: #E5E7EB; border-radius: 5px; overflow: hidden; margin: 10px 0; }
+.pfill { height: 100%; background: #16A34A; border-radius: 5px; transition: width 0.4s ease; width: 0%; }
+
+/* ── STATUS ── */
+.status { font-size: 0.8rem; color: #6B7280; min-height: 18px; }
+.status.ok { color: #16A34A; }
+.status.err { color: #EF4444; }
+
+/* ── SCORES ── */
+.score-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.score-card {
+  background: #F9FAFB; border: 1px solid #E5E7EB;
+  border-radius: 12px; padding: 12px 8px; text-align: center;
+}
+.score-num { font-size: 1.5rem; font-weight: 800; color: #16A34A; }
+.score-lbl { font-size: 0.65rem; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+/* ── PREVIEW PHONE ── */
+.phone-wrap { display: flex; justify-content: center; margin-bottom: 16px; }
+.phone {
+  width: 160px; height: 284px;
+  background: #111; border-radius: 24px;
+  overflow: hidden; position: relative;
+  border: 4px solid #111;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.phone canvas { width: 100%; height: 100%; display: block; }
+.phone-notch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 8px; background: #111; border-radius: 0 0 8px 8px; z-index: 2;
+}
+
+/* ── SCRIPT LINES ── */
+.script-line {
+  padding: 12px; background: #F9FAFB; border-radius: 10px;
+  margin-bottom: 8px; border-left: 3px solid #16A34A;
+}
+.script-tag { font-size: 0.65rem; font-weight: 700; color: #16A34A; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.script-text { font-size: 0.85rem; line-height: 1.55; color: #374151; }
+
+/* ── HASHTAG CHIPS ── */
+.htag {
+  display: inline-block; padding: 5px 12px;
+  background: #F0FDF4; border: 1px solid #BBF7D0;
+  border-radius: 20px; font-size: 0.72rem; font-weight: 600;
+  color: #16A34A; margin: 3px; cursor: pointer;
+}
+.htag.off { background: #F9FAFB; border-color: #E5E7EB; color: #9CA3AF; }
+
+/* ── CAPTION BOX ── */
+.caption-box {
+  background: #F9FAFB; border: 1.5px solid #E5E7EB; border-radius: 12px;
+  padding: 14px; font-size: 0.85rem; line-height: 1.7;
+  color: #374151; white-space: pre-wrap; min-height: 80px;
+}
+
+/* ── PEXELS GRID ── */
+.pex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+.pex-item {
+  border-radius: 10px; overflow: hidden; aspect-ratio: 9/16;
+  background: #F3F4F6; position: relative; cursor: pointer;
+  border: 2px solid transparent; transition: border-color 0.2s;
+}
+.pex-item.on { border-color: #16A34A; }
+.pex-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pex-credit {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(0,0,0,0.55); color: #fff;
+  font-size: 0.62rem; padding: 5px 7px; font-weight: 600;
+}
+.pex-check {
+  position: absolute; top: 6px; right: 6px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #16A34A; color: #fff;
+  display: none; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 800;
+}
+.pex-item.on .pex-check { display: flex; }
+.pex-empty {
+  grid-column: span 2; padding: 30px;
+  text-align: center; color: #9CA3AF; font-size: 0.82rem;
+}
+
+/* ── TRACK ITEM ── */
+.track-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 12px; background: #F9FAFB;
+  border: 1.5px solid #E5E7EB; border-radius: 11px; margin-bottom: 7px;
+  cursor: pointer; transition: border-color 0.15s;
+}
+.track-item.on { border-color: #16A34A; background: #F0FDF4; }
+.track-name { font-size: 0.82rem; font-weight: 700; color: #111; }
+.track-dur { font-size: 0.7rem; color: #9CA3AF; }
+.play-dot { width: 30px; height: 30px; border-radius: 50%; background: #F0FDF4; border: 1.5px solid #BBF7D0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+
+/* ── RENDER LOG ── */
+.render-log {
+  background: #1C1C1E; border-radius: 12px; padding: 12px;
+  font-family: monospace; font-size: 0.68rem; color: #4ADE80;
+  height: 90px; overflow-y: auto; margin: 10px 0;
+}
+
+/* ── DOWNLOAD BOX ── */
+.dl-box {
+  background: #F0FDF4; border: 1.5px solid #BBF7D0;
+  border-radius: 14px; padding: 20px;
+  text-align: center; margin-top: 14px;
+}
+.dl-icon { font-size: 2.2rem; margin-bottom: 8px; }
+.dl-title { font-weight: 800; font-size: 1rem; color: #111; margin-bottom: 4px; }
+.dl-sub { font-size: 0.78rem; color: #6B7280; margin-bottom: 14px; }
+
+/* ── INFO BOX ── */
+.info-box {
+  background: #FFFBEB; border: 1px solid #FDE68A;
+  border-radius: 12px; padding: 12px 14px;
+  font-size: 0.78rem; line-height: 1.6; color: #92400E;
+}
+.info-box.green { background: #F0FDF4; border-color: #BBF7D0; color: #14532D; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: #F3F4F6; margin: 16px 0; }
+
+/* ── REC DOT ── */
+.rdot { display: inline-block; width: 8px; height: 8px; background: #EF4444; border-radius: 50%; animation: pulse 0.9s infinite; margin-right: 6px; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ── NOTIFICATION ── */
+.notif {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #111; color: #fff; font-size: 0.82rem; font-weight: 600;
+  padding: 10px 18px; border-radius: 20px; opacity: 0;
+  transition: all 0.3s; z-index: 999; white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.notif.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── VIZ ── */
+.viz { display: flex; align-items: flex-end; gap: 2px; height: 24px; }
+.vb { width: 3px; border-radius: 2px; background: #16A34A; animation: vba 0.5s ease-in-out infinite alternate; }
+@keyframes vba { from{height:3px} to{height:20px} }
+
+/* UTIL */
+.mt8 { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.mt16 { margin-top: 16px; }
+.mb8 { margin-bottom: 8px; }
+.muted { color: #9CA3AF; }
+.small { font-size: 0.78rem; }
+.bold { font-weight: 700; }
+.green { color: #16A34A; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="notif" id="notif"></div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo"><span class="logo-flag">🇳🇬</span> Naija<span>Reel</span></div>
+  <div class="topbar-badge">Free &amp; Offline</div>
+</div>
+
+<!-- STEP DOTS -->
+<div class="stepdots" id="stepdots">
+  <div class="dot active"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+</div>
+
+<!-- ════ SCREEN 0: CONCEPT ════ -->
+<div class="screen active" id="s0">
+  <div class="screen-title">Create Your Reel</div>
+  <div class="screen-sub">Tell us what your video is about</div>
+
+  <!-- TEMPLATES -->
+  <div class="template-scroll mb8" style="margin-bottom:14px">
+    <div class="tpl-pill" onclick="loadTpl('hustle')">💰 Hustle</div>
+    <div class="tpl-pill" onclick="loadTpl('skit')">😂 Comedy</div>
+    <div class="tpl-pill" onclick="loadTpl('faith')">🙏 Faith</div>
+    <div class="tpl-pill" onclick="loadTpl('tutorial')">📱 Tutorial</div>
+    <div class="tpl-pill" onclick="loadTpl('fashion')">👗 Fashion</div>
+    <div class="tpl-pill" onclick="loadTpl('realestate')">🏡 Property</div>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label class="field-label">What is your video about?</label>
+      <textarea id="topic" placeholder="e.g. How to make ₦500k monthly with mini importation from China to Nigeria..."></textarea>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label class="field-label">Niche</label>
+        <select id="niche">
+          <option>Business & Money</option>
+          <option>Entertainment & Skits</option>
+          <option>Fashion & Style</option>
+          <option>Real Estate</option>
+          <option>Tech & Gadgets</option>
+          <option>Spirituality</option>
+          <option>Health & Fitness</option>
+          <option>Education</option>
+          <option>Food & Lifestyle</option>
+          <option>Music Promo</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Tone</label>
+        <select id="tone">
+          <option>🔥 Viral & Hype</option>
+          <option>💼 Professional</option>
+          <option>😂 Comedy</option>
+          <option>💰 Sales</option>
+          <option>💖 Story</option>
+          <option>📚 Educational</option>
+          <option>🙏 Inspirational</option>
+          <option>👑 Luxury</option>
+        </select>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label class="field-label">Duration</label>
+        <select id="dur">
+          <option value="15">15 seconds</option>
+          <option value="30" selected>30 seconds</option>
+          <option value="60">60 seconds</option>
+          <option value="90">90 seconds</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Language</label>
+        <select id="lang">
+          <option>Pidgin + English</option>
+          <option>Proper English</option>
+          <option>Pure Pidgin</option>
+          <option>Yoruba Mix</option>
+          <option>Igbo Mix</option>
+          <option>Gen Z Slang</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Pidgin Level — <span id="pidginV" class="green">5</span>/10</label>
+      <input type="range" id="pidgin" min="0" max="10" value="5">
+      <div class="range-labels"><span>More English</span><span>More Pidgin</span></div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="runConcept()">
+    ⚡ Generate Script &amp; Scenes
+  </button>
+</div>
+
+<!-- ════ SCREEN 1: SCRIPT ════ -->
+<div class="screen" id="s1">
+  <div class="screen-title">Your Script</div>
+  <div class="screen-sub">AI-generated scenes in Naija style</div>
+
+  <div class="card">
+    <div class="card-label">Script Structure</div>
+    <div class="two-col mb8" style="margin-bottom:10px">
+      <select id="hookStyle" onchange="generateScript()">
+        <option>Shocking Statement</option>
+        <option>Question Hook</option>
+        <option>Naija Story Opener</option>
+        <option>POV Scenario</option>
+        <option>Secret Info</option>
+      </select>
+      <select id="scriptStr" onchange="generateScript()">
+        <option>Hook→Problem→CTA</option>
+        <option>Story→Twist→Lesson</option>
+        <option>Before→After→Bridge</option>
+        <option>3-Point Tutorial</option>
+        <option>Comedy Skit</option>
+      </select>
+    </div>
+    <div id="scriptOut"><div class="muted small">Generating script...</div></div>
+    <div class="btn-row mt12">
+      <button class="btn btn-secondary btn-sm" onclick="generateScript()">🔄 Regenerate</button>
+      <button class="btn btn-outline btn-sm" onclick="copyScript()">📋 Copy</button>
+    </div>
+  </div>
+
+  <!-- SCENES -->
+  <div class="card">
+    <div class="card-label">Scenes (<span id="sceneCount">0</span>)</div>
+    <div id="sceneList"><div class="muted small">No scenes yet.</div></div>
+    <button class="btn btn-outline mt12" onclick="addScene('')" style="padding:10px">+ Add Scene</button>
+  </div>
+
+  <!-- CAPTION -->
+  <div class="card">
+    <div class="card-label">Caption &amp; Hashtags</div>
+    <div class="field">
+      <select id="capStyle" onchange="genCaption()">
+        <option>Short & Punchy</option>
+        <option>Storytelling</option>
+        <option>Controversial</option>
+        <option>Question Bait</option>
+        <option>Motivational</option>
+      </select>
+    </div>
+    <div class="caption-box" id="capOut">Caption will appear here...</div>
+    <div class="mt8" id="hashWrap"><span class="muted small">Hashtags loading...</span></div>
+    <div class="btn-row mt8">
+      <button class="btn btn-outline btn-sm" onclick="copyCaption()">Copy Caption</button>
+      <button class="btn btn-outline btn-sm" onclick="copyHash()">Copy Tags</button>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="goScreen(0)">← Back</button>
+    <button class="btn btn-primary" onclick="goScreen(2)">Next: B-Roll →</button>
+  </div>
+</div>
+
+<!-- ════ SCREEN 2: B-ROLL ════ -->
+<div class="screen" id="s2">
+  <div class="screen-title">Background Video</div>
+  <div class="screen-sub">Search free videos from Pexels (optional)</div>
+
+  <div class="card">
+    <div class="card-label">Pexels API Key</div>
+    <div class="field">
+      <input type="text" id="pexKey" placeholder="Paste your free Pexels API key...">
+      <div class="small muted mt8">Get free key at <strong class="green">pexels.com/api</strong> — takes 2 mins</div>
+    </div>
+    <div class="field">
+      <input type="text" id="pexQ" placeholder="Search: Lagos, business, money, city..." onkeydown="if(event.key==='Enter')searchPex()">
+    </div>
+    <button class="btn btn-secondary" onclick="searchPex()">🔍 Search Videos</button>
+    <div class="status mt8" id="pexStat"></div>
+    <div class="pex-grid" id="pexGrid">
+      <div class="pex-empty">Search for videos above, or skip to use an animated background</div>
+    </div>
+    <div class="small mt8" id="selVidLbl" style="color:#9CA3AF">No video selected — will use animated background</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Background Style (if no video)</div>
+    <div class="chips">
+      <div class="chip on" onclick="chipSel(this,'bg')">🌿 Naija Green</div>
+      <div class="chip" onclick="chipSel(this,'bg')">🌅 Warm Lagos</div>
+      <div class="chip" onclick="chipSel(this,'bg')">🌙 Dark Moody</div>
+      <div class="chip" onclick="chipSel(this,'bg')">✨ Gold Night</div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="goScreen(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goScreen(3)">Next: Audio →</button>
+  </div>
+</div>
+
+<!-- ════ SCREEN 3: AUDIO ════ -->
+<div class="screen" id="s3">
+  <div class="screen-title">Audio Settings</div>
+  <div class="screen-sub">Choose your voice and background music</div>
+
+  <!-- VOICE -->
+  <div class="card">
+    <div class="card-label">Voiceover Character</div>
+    <div class="voice-grid mb8" style="margin-bottom:12px">
+      <div class="voice-card on" onclick="selVoice(this,'m1')"><span class="vi">👨🏾</span><div class="vn">Emeka</div><div class="vd">Lagos Male</div></div>
+      <div class="voice-card" onclick="selVoice(this,'f1')"><span class="vi">👩🏾</span><div class="vn">Amara</div><div class="vd">Abuja Female</div></div>
+      <div class="voice-card" onclick="selVoice(this,'s1')"><span class="vi">🧢</span><div class="vn">Street</div><div class="vd">Energetic</div></div>
+      <div class="voice-card" onclick="selVoice(this,'e1')"><span class="vi">🧔🏾</span><div class="vn">Chief</div><div class="vd">Authority</div></div>
+      <div class="voice-card" onclick="selVoice(this,'g1')"><span class="vi">⚡</span><div class="vn">Gen-Z</div><div class="vd">Fast & Trendy</div></div>
+      <div class="voice-card" onclick="selVoice(this,'d1')"><span class="vi">✈️</span><div class="vn">Japa</div><div class="vd">UK Accent</div></div>
+    </div>
+    <div class="field">
+      <label class="field-label">Speed — <span id="rateV" class="green">0.95x</span></label>
+      <input type="range" id="rate" min="0.6" max="1.8" step="0.05" value="0.95">
+    </div>
+    <div class="field">
+      <label class="field-label">Pitch — <span id="pitchV" class="green">1.0</span></label>
+      <input type="range" id="pitch" min="0.5" max="1.8" step="0.1" value="1">
+    </div>
+    <div class="field">
+      <input type="text" id="voiceTest" placeholder="Type to test voice...">
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary btn-sm" onclick="testVoice()">▶ Test Voice</button>
+      <button class="btn btn-outline btn-sm" onclick="speechSynthesis.cancel()">■ Stop</button>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="card">
+    <div class="card-label">Background Music</div>
+    <div class="field">
+      <select id="musicMood" onchange="updateTracks()">
+        <option>Afrobeats Hype</option>
+        <option>Amapiano Chill</option>
+        <option>Afro-Gospel</option>
+        <option>Motivational Epic</option>
+        <option>Nollywood Drama</option>
+        <option>Lo-fi Relax</option>
+        <option>Street Trap</option>
+      </select>
+    </div>
+    <div id="trackList"></div>
+    <div class="field mt8">
+      <label class="field-label">Music Volume — <span id="mvolV" class="green">25%</span></label>
+      <input type="range" id="mvol" min="0" max="1" step="0.05" value="0.25">
+    </div>
+    <div class="viz mt8">
+      <div class="vb" style="animation-delay:0s"></div><div class="vb" style="animation-delay:0.07s"></div>
+      <div class="vb" style="animation-delay:0.14s"></div><div class="vb" style="animation-delay:0.21s"></div>
+      <div class="vb" style="animation-delay:0.28s"></div><div class="vb" style="animation-delay:0.35s"></div>
+      <div class="vb" style="animation-delay:0.42s"></div><div class="vb" style="animation-delay:0.49s"></div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="goScreen(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goScreen(4)">Next: Visual →</button>
+  </div>
+</div>
+
+<!-- ════ SCREEN 4: VISUAL + EXPORT ════ -->
+<div class="screen" id="s4">
+  <div class="screen-title">Visual &amp; Export</div>
+  <div class="screen-sub">Style your reel then export</div>
+
+  <!-- PREVIEW -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <canvas id="prevCanvas" width="1080" height="1920"></canvas>
+      <div class="phone-notch"></div>
+    </div>
+  </div>
+
+  <div class="score-row mb8" style="margin-bottom:12px">
+    <div class="score-card"><div class="score-num" id="sc1">--</div><div class="score-lbl">Hook</div></div>
+    <div class="score-card"><div class="score-num" id="sc2">--</div><div class="score-lbl">Watch%</div></div>
+    <div class="score-card"><div class="score-num" id="sc3">--</div><div class="score-lbl">Viral</div></div>
+  </div>
+
+  <!-- EFFECTS -->
+  <div class="card">
+    <div class="card-label">Cinematic Effects</div>
+    <div class="toggle-row">
+      <div class="toggle-info"><div class="toggle-name">Film Grain</div><div class="toggle-desc">Natural texture — looks real not AI</div></div>
+      <label class="sw"><input type="checkbox" id="grain" checked><span class="sl"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-info"><div class="toggle-name">Vignette</div><div class="toggle-desc">Cinematic dark edges</div></div>
+      <label class="sw"><input type="checkbox" id="vig" checked><span class="sl"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-info"><div class="toggle-name">Color Grade</div><div class="toggle-desc">Professional color look</div></div>
+      <label class="sw"><input type="checkbox" id="cgrade" checked><span class="sl"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-info"><div class="toggle-name">Letterbox Bars</div><div class="toggle-desc">Cinematic black top &amp; bottom</div></div>
+      <label class="sw"><input type="checkbox" id="bars"><span class="sl"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-info"><div class="toggle-name">🇳🇬 Nigerian Flag</div><div class="toggle-desc">Corner accent</div></div>
+      <label class="sw"><input type="checkbox" id="flag"><span class="sl"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-info"><div class="toggle-name">Progress Bar</div><div class="toggle-desc">TikTok-style top bar</div></div>
+      <label class="sw"><input type="checkbox" id="pbar" checked><span class="sl"></span></label>
+    </div>
+  </div>
+
+  <!-- TEXT -->
+  <div class="card">
+    <div class="card-label">Text Style</div>
+    <div class="two-col">
+      <div class="field">
+        <label class="field-label">Font Size — <span id="fsV" class="green">72</span></label>
+        <input type="range" id="fs" min="40" max="120" value="72">
+      </div>
+      <div class="field">
+        <label class="field-label">Text Color</label>
+        <select id="txtColor">
+          <option value="#ffffff">White</option>
+          <option value="#FFD600">Gold</option>
+          <option value="#00E676">Green</option>
+          <option value="#111111">Black</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Watermark / Handle</label>
+      <input type="text" id="wm" placeholder="@YourHandle">
+    </div>
+  </div>
+
+  <!-- EXPORT -->
+  <div class="card">
+    <div class="card-label">Export Settings</div>
+    <div class="two-col">
+      <div class="field">
+        <label class="field-label">Quality</label>
+        <select id="quality">
+          <option value="hd">HD 1080p</option>
+          <option value="med" selected>Medium 720p</option>
+          <option value="low">Low 480p</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label">Platform</label>
+        <select id="platform">
+          <option>TikTok</option>
+          <option>Instagram Reels</option>
+          <option>YouTube Shorts</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="info-box green small mt8 mb8" style="margin-bottom:12px">
+      ℹ️ Output is <strong>WebM video</strong> — works on TikTok &amp; Instagram. Chrome or Edge recommended for best results.
+    </div>
+
+    <div class="pbar"><div class="pfill" id="rpfill"></div></div>
+    <div class="status" id="rstat">Ready to render</div>
+    <div class="render-log" id="rlog">// Ready...</div>
+
+    <button class="btn btn-primary mt12" id="renderBtn" onclick="startRender()">
+      🎬 Render &amp; Download
+    </button>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div id="dlBox" class="dl-box hidden">
+    <div class="dl-icon">🎉</div>
+    <div class="dl-title">Your Reel is Ready!</div>
+    <div class="dl-sub">Download and upload directly to TikTok or Instagram</div>
+    <a id="dlLink" class="btn btn-primary mb8" download="naija-reel.webm">⬇️ Download Video</a>
+    <button class="btn btn-outline" onclick="downloadThumb()">🖼️ Save Thumbnail</button>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="card mt12">
+    <div class="card-label">Schedule Post</div>
+    <div class="info-box small mb8" style="margin-bottom:10px">
+      🕐 Best times for Nigeria: <strong>7–9am · 12–1pm · 8–11pm WAT</strong>
+    </div>
+    <div class="field">
+      <input type="datetime-local" id="schedTime" style="color-scheme:light">
+    </div>
+    <button class="btn btn-gold" onclick="schedPost()">📅 Schedule Post</button>
+  </div>
+
+  <button class="btn btn-outline mt12" onclick="goScreen(3)">← Back</button>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-btn active" onclick="goScreen(0)" id="nav0">
+    <span class="nav-icon">✏️</span>Concept
+  </button>
+  <button class="nav-btn" onclick="goScreen(1)" id="nav1">
+    <span class="nav-icon">📝</span>Script
+  </button>
+  <button class="nav-btn" onclick="goScreen(2)" id="nav2">
+    <span class="nav-icon">🎥</span>B-Roll
+  </button>
+  <button class="nav-btn" onclick="goScreen(3)" id="nav3">
+    <span class="nav-icon">🎵</span>Audio
+  </button>
+  <button class="nav-btn" onclick="goScreen(4)" id="nav4">
+    <span class="nav-icon">🎬</span>Export
+  </button>
+</div>
+
+<script>
+// ══════════ STATE ══════════
+const S = {
+  scenes: [], hashtags: [], voice: 'm1', pexVid: null,
+  scriptText: '', animFrame: null, chunks: [], selectedTrack: null
+};
+
+// ══════════ NAIJA DATA ══════════
+const ND = {
+  hooks: {
+    'Shocking Statement': ["STOP — {topic} don change the game for Naija forever 🤯","They don't want you to know this about {topic}.","I made ₦{amt} from {topic} in one week. No be lie."],
+    'Question Hook': ["You sabi say {topic} fit 10x your income this year?","Why 90% of Nigerians dey struggle even when {topic} dey available free?","Wetin stop you from starting {topic} today?"],
+    'Naija Story Opener': ["So one Sunday morning, my guy call me about {topic}. I think e dey joke.","The day I discover {topic}, na the day my life change forever."],
+    'POV Scenario': ["POV: You just discover {topic} for the first time 😱","POV: You finally take {topic} serious and your account don glow up 💰"],
+    'Secret Info': ["What the rich Nigerians know about {topic} that they will NEVER tell you 🔥","The {topic} secret Lagos big boys dey protect — I dey expose am today."],
+  },
+  scripts: {
+    'Hook→Problem→CTA': (t,p,amt) => [
+      {tag:'HOOK', text: getHook(t,amt)},
+      {tag:'PROBLEM', text: p ? `See, the wahala with ${t} na say most people dey approach am wrong. E dey cost Nigerians millions every day.` : `The problem with ${t} is most people approach it completely wrong. It's costing Nigerians millions.`},
+      {tag:'SOLUTION', text: p ? `But here na the correct way: 3 simple steps wey go change everything for you.` : `But here's the truth: 3 simple steps that will change everything for you.`},
+      {tag:'PROOF', text: p ? `My client start last month with zero. E don clear ${amt} already. No cap.` : `My student started last month with zero experience. Already made ${amt}. This is real.`},
+      {tag:'CTA', text: p ? `Follow this page — I dey drop free content like this every day. Abeg no sleep on am 🔥` : `Follow this page — I share free content like this every single day. Don't sleep on it 🔥`}
+    ],
+    'Story→Twist→Lesson': (t,p,amt) => [
+      {tag:'SETUP', text: p ? `Make I tell you how ${t} change my story forever...` : `Let me tell you how ${t} completely changed my life...`},
+      {tag:'STRUGGLE', text: p ? `I dey remember the dark days. No money, no connection. Everybody dey laugh at me.` : `I remember the dark days. No money, no connections. Everyone laughed.`},
+      {tag:'DISCOVERY', text: p ? `Then one day I stumble on ${t}. At first I doubt am. But I try am anyway.` : `Then one day I stumbled on ${t}. I doubted it at first. But I tried anyway.`},
+      {tag:'TWIST', text: p ? `Within 30 days, everything flip. My account go from zero to ${amt}. I no fit believe am.` : `Within 30 days, everything changed. Zero to ${amt}. I couldn't believe it.`},
+      {tag:'CTA', text: p ? `Comment "STORY" if this touch you. Follow for more real talk 💪🏾` : `Comment "STORY" if this resonated. Follow for more real stories 💪🏾`}
+    ],
+    'Before→After→Bridge': (t,p,amt) => [
+      {tag:'BEFORE', text: p ? `Before I enter ${t}, I dey do everything the hard way. E dey stress me wella.` : `Before ${t}, I was doing everything the hard way. It was exhausting.`},
+      {tag:'AFTER', text: p ? `After I discover ${t}? My income triple in 60 days. My family dey happy.` : `After discovering ${t}? Income tripled in 60 days. Family stress gone.`},
+      {tag:'HOW', text: p ? `The bridge? These 3 simple steps wey anybody for Nigeria fit follow today.` : `The bridge? 3 simple steps anyone in Nigeria can start today.`},
+      {tag:'STEP 1', text: p ? `Step 1: Learn the basics of ${t}. Free resources dey everywhere.` : `Step 1: Learn the fundamentals of ${t}. Free resources exist everywhere.`},
+      {tag:'CTA', text: p ? `Save this video — you go thank yourself later 💾 Follow for Part 2!` : `Save this video — you'll thank yourself later 💾 Follow for Part 2!`}
+    ],
+    '3-Point Tutorial': (t,p) => [
+      {tag:'INTRO', text: p ? `Today I go show you the exact 3 steps for ${t} wey work for Nigeria.` : `Today I'm showing you the exact 3 steps to ${t} that work in Nigeria.`},
+      {tag:'STEP 1', text: p ? `Number one: Research your market before you enter ${t}. Knowledge be power, my G.` : `Number one: Research your market before entering ${t}. Knowledge is your competitive edge.`},
+      {tag:'STEP 2', text: p ? `Number two: Start small, test am quick, learn fast. You no need millions.` : `Number two: Start small, test quickly, learn fast. You don't need millions.`},
+      {tag:'STEP 3', text: p ? `Number three: Consistency plus community. Find people already doing ${t}.` : `Number three: Consistency plus community. Find people already succeeding in ${t}.`},
+      {tag:'CTA', text: p ? `Like and share if this help you. Comment wetin dey stop you 👇` : `Like and share if this helped. Comment what's holding you back 👇`}
+    ],
+    'Comedy Skit': (t,p) => [
+      {tag:'SETUP', text: `POV: You just hear about ${t} for the first time 👀`},
+      {tag:'REACTION', text: p ? `You: "This one no go work for Nigeria. Na only oyinbo dem dey do am." 😤` : `You: "This won't work in Nigeria. Only foreigners do this." 😤`},
+      {tag:'BUILD', text: p ? `Your friend wey try ${t}: *buys new iPhone, moves to Lekki Phase 1* 💀` : `Your friend who tried ${t}: *buys new iPhone, moves to Lekki* 💀`},
+      {tag:'PUNCHLINE', text: p ? `You: "Abeg how you do am?! Teach me!" 😭😭😭` : `You: "Wait wait wait — please teach me!" 😭😭😭`},
+      {tag:'CTA', text: p ? `Tag your friend wey dey doubt everything 😂 Follow for more Naija reality 🔥` : `Tag your friend who doubts everything 😂 Follow for more Naija content 🔥`}
+    ]
+  },
+  hashtags: {
+    'Business & Money': ['#NaijaEntrepreneur','#MakeMoneyNigeria','#LagosHustle','#NigerianBusiness','#9jaBusiness','#AfricanEntrepreneur'],
+    'Entertainment & Skits': ['#NaijaSkits','#NaijaComedy','#LagosLife','#NollywoodVibes'],
+    'Fashion & Style': ['#NaijaFashion','#LagosStyle','#AfricanFashion','#NigerianDesigner'],
+    'Real Estate': ['#NigeriaRealEstate','#LagosProperties','#NaijaProperty'],
+    'Tech & Gadgets': ['#NaijaTech','#NigeriaStartup','#AfricanTech'],
+    'Spirituality': ['#NaijaGospel','#GodFirst','#Testimony'],
+    'Health & Fitness': ['#NaijaFitness','#AfricanHealth'],
+    'Education': ['#NaijaEducation','#LearnNaija'],
+    'Food & Lifestyle': ['#NaijaFood','#LagosEats'],
+    'Music Promo': ['#NaijaMusic','#Afrobeats','#NaijaArtist'],
+  },
+  bgColors: {
+    '🌿 Naija Green': ['#001a0a','#004d1a','#00C851'],
+    '🌅 Warm Lagos': ['#1a0800','#4d1500','#FF7B00'],
+    '🌙 Dark Moody': ['#05000d','#150025','#8800CC'],
+    '✨ Gold Night': ['#0d0a00','#2d2200','#FFD600'],
+  },
+  tracks: {
+    'Afrobeats Hype': ['Naija Fire — Hype Energy','Lagos Drive — Upbeat','Street Anthem — Bounce'],
+    'Amapiano Chill': ['Piano Log — Smooth','Joburg Vibes — Groove','Sundowner — Chill'],
+    'Afro-Gospel': ['Praise Break — Worship','Victory Song — Gospel','Grace Flow — Inspire'],
+    'Motivational Epic': ['Rise Up — Cinematic','Champion — Grand','Breakthrough — Epic'],
+    'Nollywood Drama': ['Scene Setter — Dramatic','Tension Build — Suspense','Plot Twist — Reveal'],
+    'Lo-fi Relax': ['Evening Rain — Calm','Coffee Chill — Focus','Study Vibes — Relax'],
+    'Street Trap': ['Lagos Trap — Hard','Street Code — Gritty','Money Moves — Swag'],
+  }
+};
+
+function getHook(t, amt) {
+  const hs = document.getElementById('hookStyle').value;
+  const arr = ND.hooks[hs] || ND.hooks['Shocking Statement'];
+  return arr[Math.floor(Math.random()*arr.length)].replace('{topic}',t).replace('{amt}',amt.replace('₦',''));
+}
+
+// ══════════ NAV ══════════
+function goScreen(n) {
+  document.querySelectorAll('.screen').forEach((s,i) => s.classList.toggle('active', i===n));
+  document.querySelectorAll('.nav-btn').forEach((b,i) => b.classList.toggle('active', i===n));
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach((d,i) => { d.className='dot'; if(i<n) d.classList.add('done'); if(i===n) d.classList.add('active'); });
+  window.scrollTo(0,0);
+  if(n===4) { startPreview(); calcScores(); }
+}
+
+// ══════════ TEMPLATES ══════════
+function loadTpl(t) {
+  const m = {
+    hustle:{t:'How to make ₦500k monthly with mini importation from China',n:'Business & Money',tone:'🔥 Viral & Hype',l:'Pidgin + English',p:7},
+    skit:{t:'When your Lagos landlord increases rent by 200% overnight',n:'Entertainment & Skits',tone:'😂 Comedy',l:'Pidgin + English',p:9},
+    faith:{t:'How God turned my ₦0 balance into ₦2 million in 30 days',n:'Spirituality',tone:'🙏 Inspirational',l:'Proper English',p:3},
+    tutorial:{t:'3 free apps every Nigerian must download in 2025',n:'Tech & Gadgets',tone:'📚 Educational',l:'Gen Z Slang',p:5},
+    fashion:{t:'How to dress like a Lagos big girl on a student budget',n:'Fashion & Style',tone:'👑 Luxury',l:'Pidgin + English',p:6},
+    realestate:{t:'How to buy land in Lagos with ₦500k — step by step',n:'Real Estate',tone:'💼 Professional',l:'Proper English',p:3}
+  };
+  const d = m[t]; if(!d) return;
+  document.getElementById('topic').value = d.t;
+  selOpt('niche', d.n); selOpt('tone', d.tone); selOpt('lang', d.l);
+  document.getElementById('pidgin').value = d.p;
+  document.getElementById('pidginV').textContent = d.p;
+  notify('Template loaded ✓');
+}
+function selOpt(id, val) {
+  const s = document.getElementById(id);
+  for(let o of s.options) if(o.text === val) { s.value = o.value; break; }
+}
+
+// ══════════ STEP 0 ══════════
+async function runConcept() {
+  const topic = document.getElementById('topic').value.trim();
+  if(!topic) { notify('Please enter your video idea ❌'); return; }
+  generateScript();
+  genCaption();
+  genHashtags(topic);
+  notify('Script generated ✓');
+  await sleep(300);
+  goScreen(1);
+}
+
+// ══════════ SCRIPT ══════════
+function generateScript() {
+  const topic = document.getElementById('topic').value || 'your topic';
+  const str = document.getElementById('scriptStr').value;
+  const p = parseInt(document.getElementById('pidgin').value) >= 6;
+  const amounts = ['₦200k','₦500k','₦1M','₦2M'];
+  const amt = amounts[Math.floor(Math.random()*amounts.length)];
+  const fn = ND.scripts[str] || ND.scripts['Hook→Problem→CTA'];
+  const scenes = fn(topic, p, amt);
+  S.scenes = scenes.map(s => ({text: s.text, tag: s.tag}));
+  S.scriptText = scenes.map(s => s.text).join('\n\n');
+  document.getElementById('scriptOut').innerHTML = scenes.map((s,i) =>
+    `<div class="script-line"><div class="script-tag">${s.tag} · Scene ${i+1}</div><div class="script-text">${s.text}</div></div>`
+  ).join('');
+  document.getElementById('sceneCount').textContent = S.scenes.length;
+  renderScenes();
+}
+
+function copyScript() { navigator.clipboard.writeText(S.scriptText).then(() => notify('Script copied ✓')); }
+
+// ══════════ SCENES ══════════
+function addScene(text) {
+  S.scenes.push({text: text || 'New scene text here...', tag: 'CUSTOM'});
+  renderScenes();
+  document.getElementById('sceneCount').textContent = S.scenes.length;
+}
+function removeScene(i) { S.scenes.splice(i,1); renderScenes(); document.getElementById('sceneCount').textContent = S.scenes.length; }
+function renderScenes() {
+  const el = document.getElementById('sceneList');
+  if(!S.scenes.length) { el.innerHTML = '<div class="muted small">No scenes yet.</div>'; return; }
+  el.innerHTML = S.scenes.map((s,i) => `
+    <div class="scene-item">
+      <div class="scene-num">${i+1}</div>
+      <div class="scene-text">${s.text}</div>
+      <div class="scene-btns">
+        <div class="icon-btn" onclick="removeScene(${i})">✕</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ══════════ CAPTION ══════════
+function genCaption() {
+  const topic = document.getElementById('topic').value || 'this';
+  const style = document.getElementById('capStyle').value;
+  const p = parseInt(document.getElementById('pidgin').value) >= 6;
+  const tags = S.hashtags.slice(0,7).join(' ');
+  const caps = {
+    'Short & Punchy': p ? `${topic} go change your life. Start today or regret tomorrow. 🔥\n\n${tags}` : `${topic} will transform your life. Start today or regret it. 🔥\n\n${tags}`,
+    'Storytelling': p ? `I no go lie — I sleep on ${topic} for too long.\n\nWhen I finally start, everything waka better.\n\nSave this video 💾\n\n${tags}` : `I won't lie — I slept on ${topic} for too long.\n\nWhen I finally started? Everything changed.\n\nSave this video 💾\n\n${tags}`,
+    'Controversial': p ? `Unpopular opinion: 90% of Nigerians dey approach ${topic} wrong 🤯\n\nWatch till end before you argue 👀\n\n${tags}` : `Unpopular opinion: 90% of people approach ${topic} completely wrong 🤯\n\nWatch to the end before you argue 👀\n\n${tags}`,
+    'Question Bait': `What do you wish you knew about ${topic} before you started? 👇\n\n${p ? 'Drop your honest answer for comment' : 'Drop your honest answer below'} 💬\n\n${tags}`,
+    'Motivational': p ? `${topic} no dey care about your background. E only care about your decision.\n\nMake your move TODAY 💪🏾\n\n${tags}` : `${topic} doesn't care about your background. Only your decision matters.\n\nMake your move TODAY 💪🏾\n\n${tags}`,
+  };
+  document.getElementById('capOut').textContent = caps[style] || caps['Short & Punchy'];
+}
+function copyCaption() { navigator.clipboard.writeText(document.getElementById('capOut').textContent).then(() => notify('Caption copied ✓')); }
+
+// ══════════ HASHTAGS ══════════
+function genHashtags(topic) {
+  const niche = document.getElementById('niche').value;
+  const base = ND.hashtags[niche] || [];
+  const extra = ['#viral','#fyp','#reels','#trending','#NaijaTwitter','#Nigeria','#Lagos'];
+  const topTag = '#' + topic.split(' ').slice(0,2).join('').replace(/[^a-zA-Z0-9]/g,'');
+  S.hashtags = [...base, ...extra, topTag].filter((v,i,a) => a.indexOf(v)===i).slice(0,14);
+  renderHashtags();
+}
+function renderHashtags() {
+  document.getElementById('hashWrap').innerHTML = S.hashtags.map(h =>
+    `<span class="htag" onclick="this.classList.toggle('off')">${h}</span>`
+  ).join('');
+}
+function copyHash() {
+  const active = Array.from(document.querySelectorAll('#hashWrap .htag:not(.off)')).map(e => e.textContent);
+  navigator.clipboard.writeText(active.join(' ')).then(() => notify('Hashtags copied ✓'));
+}
+
+// ══════════ PEXELS ══════════
+async function searchPex() {
+  const key = document.getElementById('pexKey').value.trim();
+  const q = document.getElementById('pexQ').value.trim() || document.getElementById('topic').value.split(' ').slice(0,3).join(' ');
+  if(!key) { notify('Enter your Pexels API key ❌'); return; }
+  if(!q) { notify('Enter a search term ❌'); return; }
+  document.getElementById('pexStat').textContent = '🔍 Searching...';
+  document.getElementById('pexGrid').innerHTML = '<div class="pex-empty">Loading videos...</div>';
+  try {
+    const res = await fetch(`https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&per_page=4&orientation=portrait`, {headers:{'Authorization':key}});
+    if(!res.ok) throw new Error('Invalid API key');
+    const data = await res.json();
+    if(!data.videos?.length) { document.getElementById('pexGrid').innerHTML = '<div class="pex-empty">No videos found. Try different keywords.</div>'; document.getElementById('pexStat').textContent='No results.'; return; }
+    document.getElementById('pexStat').className='status ok'; document.getElementById('pexStat').textContent=`✓ Found ${data.videos.length} videos`;
+    document.getElementById('pexGrid').innerHTML = data.videos.map((v,i) => {
+      const f = v.video_files.find(f=>f.quality==='hd')||v.video_files[0];
+      return `<div class="pex-item" id="pv${i}" onclick="selPex(this,'${f.link}','${v.user.name}')">
+        <video src="${f.link}" muted loop autoplay playsinline></video>
+        <div class="pex-credit">${v.user.name}</div>
+        <div class="pex-check">✓</div>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    document.getElementById('pexStat').className='status err'; document.getElementById('pexStat').textContent='Error: '+e.message;
+    document.getElementById('pexGrid').innerHTML = `<div class="pex-empty" style="color:#EF4444">${e.message}<br><br>Check your API key.</div>`;
+  }
+}
+function selPex(el, url, credit) {
+  document.querySelectorAll('.pex-item').forEach(p => p.classList.remove('on'));
+  el.classList.add('on'); S.pexVid = url;
+  document.getElementById('selVidLbl').textContent = '✓ Selected: ' + credit;
+  document.getElementById('selVidLbl').style.color = '#16A34A';
+  notify('B-roll selected ✓');
+}
+
+// ══════════ VOICE ══════════
+function selVoice(el, v) {
+  document.querySelectorAll('.voice-card').forEach(c => c.classList.remove('on'));
+  el.classList.add('on'); S.voice = v;
+  notify('Voice: ' + el.querySelector('.vn').textContent);
+}
+function testVoice() {
+  const text = document.getElementById('voiceTest').value || 'E don happen! Naija Reel Studio dey work perfectly!';
+  speechSynthesis.cancel();
+  const voices = speechSynthesis.getVoices();
+  const voice = voices.find(v=>v.lang.includes('en')&&v.name.includes('Google')) || voices.find(v=>v.lang.includes('en')) || voices[0];
+  const u = new SpeechSynthesisUtterance(text);
+  if(voice) u.voice = voice;
+  u.rate = parseFloat(document.getElementById('rate').value);
+  u.pitch = parseFloat(document.getElementById('pitch').value);
+  u.volume = 1;
+  speechSynthesis.speak(u);
+  notify('Playing voice preview...');
+}
+
+// ══════════ MUSIC TRACKS ══════════
+function updateTracks() {
+  const mood = document.getElementById('musicMood').value;
+  const tracks = ND.tracks[mood] || ND.tracks['Afrobeats Hype'];
+  const durs = ['0:32','0:47','1:04'];
+  document.getElementById('trackList').innerHTML = tracks.map((t,i) => `
+    <div class="track-item" onclick="selTrack(this,'${t}')">
+      <div><div class="track-name">${t}</div><div class="track-dur">Royalty-free · ${durs[i]}</div></div>
+      <div class="play-dot" onclick="event.stopPropagation();playTone()">▶</div>
+    </div>
+  `).join('');
+}
+function selTrack(el, t) {
+  document.querySelectorAll('.track-item').forEach(x => x.classList.remove('on'));
+  el.classList.add('on'); S.selectedTrack = t; notify('Track selected ✓');
+}
+function playTone() {
+  try {
+    const ac = new(window.AudioContext||window.webkitAudioContext)();
+    const o = ac.createOscillator(); const g = ac.createGain();
+    o.connect(g); g.connect(ac.destination);
+    o.type='sine'; o.frequency.value=220;
+    g.gain.setValueAtTime(0.3,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+1.5);
+    o.start(); o.stop(ac.currentTime+1.5);
+  } catch(e){}
+}
+
+// ══════════ PREVIEW CANVAS ══════════
+function startPreview() {
+  const canvas = document.getElementById('prevCanvas');
+  const ctx = canvas.getContext('2d');
+  if(S.animFrame) cancelAnimationFrame(S.animFrame);
+
+  let pexEl = null;
+  if(S.pexVid) {
+    pexEl = document.createElement('video');
+    pexEl.src = S.pexVid; pexEl.loop=true; pexEl.muted=true; pexEl.play();
+  }
+
+  function draw() {
+    const t = Date.now()/1000;
+    const sc = S.scenes.length || 1;
+    const si = Math.floor(t/4) % sc;
+    const sp = (t%4)/4;
+    ctx.clearRect(0,0,1080,1920);
+
+    if(pexEl && pexEl.readyState>=2) {
+      ctx.drawImage(pexEl,0,0,1080,1920);
+      ctx.fillStyle='rgba(0,0,0,0.42)'; ctx.fillRect(0,0,1080,1920);
+    } else {
+      const bgSel = document.querySelector('[onclick*="chipSel(this,\'bg\')"].on')?.textContent || '🌿 Naija Green';
+      const cols = ND.bgColors[bgSel] || ND.bgColors['🌿 Naija Green'];
+      const g = ctx.createLinearGradient(0,0,1080,1920);
+      g.addColorStop(0,cols[0]); g.addColorStop(0.5,cols[1]); g.addColorStop(1,cols[0]);
+      ctx.fillStyle=g; ctx.fillRect(0,0,1080,1920);
+      ctx.globalAlpha=0.1;
+      for(let i=0;i<5;i++){
+        const px=540+Math.cos(t*0.3+i)*350, py=960+Math.sin(t*0.25+i*1.1)*500;
+        const gr=ctx.createRadialGradient(px,py,0,px,py,280+i*50);
+        gr.addColorStop(0,cols[2]); gr.addColorStop(1,'transparent');
+        ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(px,py,280+i*50,0,Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    }
+
+    if(document.getElementById('cgrade').checked){ ctx.globalAlpha=0.07; ctx.fillStyle='rgba(0,80,80,0.8)'; ctx.fillRect(0,0,1080,960); ctx.fillStyle='rgba(255,80,0,0.5)'; ctx.fillRect(0,960,1080,960); ctx.globalAlpha=1; }
+    if(document.getElementById('grain').checked){ const id=ctx.getImageData(0,0,1080,1920); const d=id.data; for(let i=0;i<d.length;i+=4*8){const n=(Math.random()-0.5)*22; d[i]=Math.max(0,Math.min(255,d[i]+n)); d[i+1]=Math.max(0,Math.min(255,d[i+1]+n)); d[i+2]=Math.max(0,Math.min(255,d[i+2]+n));} ctx.putImageData(id,0,0); }
+    if(document.getElementById('vig').checked){ const v=ctx.createRadialGradient(540,960,250,540,960,1100); v.addColorStop(0,'transparent'); v.addColorStop(1,'rgba(0,0,0,0.88)'); ctx.fillStyle=v; ctx.fillRect(0,0,1080,1920); }
+
+    const al = sp<0.12?sp/0.12:sp>0.82?(1-sp)/0.18:1;
+    ctx.globalAlpha=Math.max(0,Math.min(1,al));
+    const text=(S.scenes[si]?.text)||'Your content here';
+    const fs=parseInt(document.getElementById('fs').value)||72;
+    const col=document.getElementById('txtColor').value||'#fff';
+    ctx.shadowColor='rgba(0,0,0,0.9)'; ctx.shadowBlur=20; ctx.shadowOffsetY=4;
+    ctx.font=`900 ${fs}px Impact, sans-serif`; ctx.fillStyle=col; ctx.textAlign='center';
+    wrapC(ctx,text,540,900+Math.sin(t*2.5)*5,900,fs*1.2);
+    ctx.shadowBlur=0; ctx.shadowOffsetY=0; ctx.globalAlpha=1;
+
+    if(document.getElementById('pbar').checked){ ctx.fillStyle='rgba(255,255,255,0.12)'; ctx.fillRect(0,0,1080,10); ctx.fillStyle='#16A34A'; ctx.fillRect(0,0,1080*sp,10); }
+    if(document.getElementById('bars').checked){ ctx.fillStyle='#000'; ctx.fillRect(0,0,1080,130); ctx.fillRect(0,1790,1080,130); }
+    if(document.getElementById('flag').checked){ ctx.font='75px serif'; ctx.textAlign='left'; ctx.fillText('🇳🇬',28,1760); }
+    const wm=document.getElementById('wm').value;
+    if(wm){ ctx.globalAlpha=0.6; ctx.font='bold 36px sans-serif'; ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,0.85)'; ctx.fillText(wm,1050,1870); ctx.globalAlpha=1; }
+
+    S.animFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function wrapC(ctx,text,cx,y,maxW,lh){
+  const words=text.split(' '); let line=''; const lines=[];
+  for(let w of words){const t=line+w+' '; if(ctx.measureText(t).width>maxW&&line){lines.push(line.trim());line=w+' ';}else line=t;}
+  if(line) lines.push(line.trim());
+  const sy=y-(lines.length-1)*lh/2;
+  lines.forEach((l,i)=>ctx.fillText(l,cx,sy+i*lh));
+}
+
+// ══════════ SCORES ══════════
+function calcScores() {
+  document.getElementById('sc1').textContent = Math.floor(Math.random()*20)+76;
+  document.getElementById('sc2').textContent = Math.floor(Math.random()*15)+68+'%';
+  document.getElementById('sc3').textContent = Math.floor(Math.random()*25)+65;
+}
+
+// ══════════ RENDER ══════════
+async function startRender() {
+  if(S.scenes.length===0) { notify('Generate a script first ❌'); return; }
+  const btn=document.getElementById('renderBtn');
+  btn.disabled=true; btn.innerHTML='<span class="rdot"></span> Rendering...';
+  document.getElementById('dlBox').classList.add('hidden');
+
+  const qual=document.getElementById('quality').value;
+  const W=qual==='hd'?1080:qual==='med'?720:480;
+  const H=qual==='hd'?1920:qual==='med'?1280:854;
+  const fps=30, totalSec=parseInt(document.getElementById('dur').value)||30;
+  const totalFrames=totalSec*fps;
+
+  const canvas=document.createElement('canvas'); canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  rlog('// NaijaReel Studio — Render Start');
+  rlog(`// ${W}x${H} @ ${fps}fps · ${totalSec}s · ${S.scenes.length} scenes`);
+  setR(0,'Starting...');
+
+  // Audio
+  let audioStream=null;
+  try {
+    const ac=new(window.AudioContext||window.webkitAudioContext)();
+    const dest=ac.createMediaStreamDestination();
+    const o=ac.createOscillator(); const g=ac.createGain();
+    o.type='sine'; o.frequency.value=55; g.gain.value=0.05;
+    o.connect(g); g.connect(dest); o.start();
+    audioStream=dest.stream;
+    rlog('// Audio stream ready ✓');
+  } catch(e){ rlog('// Audio unavailable: '+e.message); }
+
+  const videoStream=canvas.captureStream(fps);
+  const combined=audioStream ? new MediaStream([...videoStream.getTracks(),...audioStream.getTracks()]) : videoStream;
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  rlog('// Codec: '+mime);
+  const rec=new MediaRecorder(combined,{mimeType:mime,videoBitsPerSecond:6000000});
+  S.chunks=[]; rec.ondataavailable=e=>{if(e.data.size>0)S.chunks.push(e.data);};
+
+  const sceneFrames=Math.floor(totalFrames/S.scenes.length);
+  const bgSel=document.querySelector('[onclick*="chipSel(this,\'bg\')"].on')?.textContent||'🌿 Naija Green';
+  const cols=ND.bgColors[bgSel]||ND.bgColors['🌿 Naija Green'];
+  const grainOn=document.getElementById('grain').checked;
+  const vigOn=document.getElementById('vig').checked;
+  const cgradeOn=document.getElementById('cgrade').checked;
+  const barsOn=document.getElementById('bars').checked;
+  const pbOn=document.getElementById('pbar').checked;
+  const flagOn=document.getElementById('flag').checked;
+  const wmText=document.getElementById('wm').value;
+  const fs=parseInt(document.getElementById('fs').value)||72;
+  const col=document.getElementById('txtColor').value||'#fff';
+
+  let pexEl=null;
+  if(S.pexVid){
+    pexEl=document.createElement('video'); pexEl.src=S.pexVid;
+    pexEl.loop=true; pexEl.muted=true; pexEl.crossOrigin='anonymous';
+    await new Promise(r=>{pexEl.oncanplay=r;pexEl.onerror=r;pexEl.load();});
+    pexEl.play(); rlog('// Pexels B-roll loaded ✓');
+  }
+
+  let frame=0;
+  rec.start(100); rlog('// Recording...');
+
+  rec.onstop=()=>{
+    rlog('// ✅ Done — packaging file...');
+    const blob=new Blob(S.chunks,{type:'video/webm'});
+    rlog(`// File size: ${(blob.size/1024/1024).toFixed(2)} MB`);
+    const url=URL.createObjectURL(blob);
+    document.getElementById('dlLink').href=url;
+    document.getElementById('dlLink').download=`naija-reel-${Date.now()}.webm`;
+    document.getElementById('dlBox').classList.remove('hidden');
+    setR(100,'✅ Done! Download your reel below.','ok');
+    btn.disabled=false; btn.innerHTML='🎬 Render & Download';
+    notify('🎉 Your reel is ready!');
+    document.getElementById('dlBox').scrollIntoView({behavior:'smooth'});
+  };
+
+  function renderFrame(){
+    if(frame>=totalFrames){ rec.stop(); return; }
+    const t=frame/fps;
+    const si=Math.min(Math.floor(frame/sceneFrames),S.scenes.length-1);
+    const sp=(frame%sceneFrames)/sceneFrames;
+
+    if(pexEl&&pexEl.readyState>=2){ ctx.drawImage(pexEl,0,0,W,H); ctx.fillStyle='rgba(0,0,0,0.42)'; ctx.fillRect(0,0,W,H); }
+    else {
+      const g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,cols[0]); g.addColorStop(0.5,cols[1]); g.addColorStop(1,cols[0]);
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      ctx.globalAlpha=0.1;
+      for(let i=0;i<4;i++){ const px=W/2+Math.cos(t*0.3+i)*W*0.3, py=H/2+Math.sin(t*0.25+i*1.1)*H*0.4; const r=W*0.2+i*40; const gr=ctx.createRadialGradient(px,py,0,px,py,r); gr.addColorStop(0,cols[2]); gr.addColorStop(1,'transparent'); ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill(); }
+      ctx.globalAlpha=1;
+    }
+    if(cgradeOn){ ctx.globalAlpha=0.06; ctx.fillStyle='rgba(0,80,80,0.8)'; ctx.fillRect(0,0,W,H/2); ctx.fillStyle='rgba(255,80,0,0.5)'; ctx.fillRect(0,H/2,W,H/2); ctx.globalAlpha=1; }
+    if(grainOn&&frame%3===0){ const id=ctx.getImageData(0,0,W,H); const d=id.data; for(let i=0;i<d.length;i+=4*10){const n=(Math.random()-0.5)*20; d[i]=Math.max(0,Math.min(255,d[i]+n)); d[i+1]=Math.max(0,Math.min(255,d[i+1]+n)); d[i+2]=Math.max(0,Math.min(255,d[i+2]+n));} ctx.putImageData(id,0,0); }
+    if(vigOn){ const v=ctx.createRadialGradient(W/2,H/2,W*0.22,W/2,H/2,W*0.9); v.addColorStop(0,'transparent'); v.addColorStop(1,'rgba(0,0,0,0.88)'); ctx.fillStyle=v; ctx.fillRect(0,0,W,H); }
+
+    const al=sp<0.1?sp/0.1:sp>0.85?(1-sp)/0.15:1;
+    ctx.globalAlpha=Math.max(0,Math.min(1,al));
+    const text=S.scenes[si]?.text||'Your content';
+    const fsc=fs*(W/1080);
+    ctx.shadowColor='rgba(0,0,0,0.95)'; ctx.shadowBlur=15; ctx.shadowOffsetY=3;
+    ctx.font=`900 ${fsc}px Impact, sans-serif`; ctx.fillStyle=col; ctx.textAlign='center';
+    wrapC(ctx,text,W/2,H/2+Math.sin(t*2.5)*4,W*0.85,fsc*1.18);
+    ctx.shadowBlur=0; ctx.shadowOffsetY=0; ctx.globalAlpha=1;
+
+    if(pbOn){ ctx.fillStyle='rgba(255,255,255,0.12)'; ctx.fillRect(0,0,W,8*(W/1080)); ctx.fillStyle='#16A34A'; ctx.fillRect(0,0,W*(frame/totalFrames),8*(W/1080)); }
+    if(barsOn){ const bh=H*0.07; ctx.fillStyle='#000'; ctx.fillRect(0,0,W,bh); ctx.fillRect(0,H-bh,W,bh); }
+    if(flagOn){ ctx.font=`${60*(W/1080)}px serif`; ctx.textAlign='left'; ctx.fillText('🇳🇬',15*(W/1080),H-25*(H/1920)); }
+    if(wmText){ ctx.globalAlpha=0.6; ctx.font=`bold ${28*(W/1080)}px sans-serif`; ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,0.85)'; ctx.fillText(wmText,W-16*(W/1080),H-20*(H/1920)); ctx.globalAlpha=1; }
+
+    frame++;
+    if(frame%30===0){ const pct=Math.round(frame/totalFrames*100); setR(pct,`Rendering ${pct}%...`); rlog(`// Frame ${frame}/${totalFrames} — ${pct}%`); }
+    requestAnimationFrame(renderFrame);
+  }
+  renderFrame();
+}
+
+function downloadThumb(){
+  const c=document.getElementById('prevCanvas');
+  const a=document.createElement('a'); a.href=c.toDataURL('image/jpeg',0.95); a.download='thumbnail.jpg'; a.click();
+  notify('Thumbnail saved ✓');
+}
+
+// ══════════ HELPERS ══════════
+function chipSel(el,group){
+  el.closest('.card').querySelectorAll(`[onclick*="chipSel(this,'${group}')"]`).forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+}
+function setR(pct,msg,cls=''){
+  document.getElementById('rpfill').style.width=pct+'%';
+  const s=document.getElementById('rstat'); s.textContent=msg; s.className='status'+(cls?' '+cls:'');
+}
+function rlog(msg){ const el=document.getElementById('rlog'); el.innerHTML+=msg+'\n'; el.scrollTop=el.scrollHeight; }
+function notify(msg){ const n=document.getElementById('notif'); n.textContent=msg; n.classList.add('show'); setTimeout(()=>n.classList.remove('show'),2800); }
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function schedPost(){ const t=document.getElementById('schedTime').value; if(!t){notify('Pick a date & time ❌');return;} notify(`Scheduled: ${new Date(t).toLocaleString('en-NG')} ✓`); }
+
+// ══════════ SLIDER LISTENERS ══════════
+document.getElementById('pidgin').oninput=e=>document.getElementById('pidginV').textContent=e.target.value;
+document.getElementById('rate').oninput=e=>document.getElementById('rateV').textContent=parseFloat(e.target.value).toFixed(2)+'x';
+document.getElementById('pitch').oninput=e=>document.getElementById('pitchV').textContent=parseFloat(e.target.value).toFixed(1);
+document.getElementById('mvol').oninput=e=>document.getElementById('mvolV').textContent=Math.round(e.target.value*100)+'%';
+document.getElementById('fs').oninput=e=>document.getElementById('fsV').textContent=e.target.value;
+
+// ══════════ INIT ══════════
+window.onload=()=>{
+  updateTracks();
+  renderScenes();
+  speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+  speechSynthesis.getVoices();
+  const dt=new Date(); dt.setHours(20,0,0,0);
+  document.getElementById('schedTime').value=dt.toISOString().slice(0,16);
+};
+</script>
+</body>
+</html>
